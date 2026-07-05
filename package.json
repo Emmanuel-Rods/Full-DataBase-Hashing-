@@ -1,0 +1,16 @@
+{
+  "name": "hash-all",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.110.0",
+    "json-stable-stringify": "^1.3.0"
+  }
+}
