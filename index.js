@@ -15,7 +15,7 @@ if (!supabaseUrl || !supabaseKey) {
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Configuration variables (Change these to match your actual database schema)
-const TABLE_NAME = "scraper_01_permits";
+const TABLE_NAME = "scraper_02_permits";
 const PRIMARY_KEY_COL = "permit_id"; // orange county doesnt have permit_id
 const JSON_DATA_COL = "permit_data";
 const HASH_DESTINATION_COL = "data_hash"; // The column where the hash will be saved
@@ -82,8 +82,8 @@ async function hashAndSyncData() {
       const { data: records, error: fetchError } = await supabase
         .from(TABLE_NAME)
         .select(`${PRIMARY_KEY_COL}, ${JSON_DATA_COL}`)
-        // .is(HASH_DESTINATION_COL, null) // only for nulls
-        .range(from, to);
+        .is(HASH_DESTINATION_COL, null); // only for nulls
+      // .range(from, to);
 
       if (fetchError) throw fetchError;
 
